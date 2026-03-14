@@ -10,7 +10,10 @@ env/
 backend/.env
 backend/data/
 run-logs/
-docs/
+docs/*
+!docs/demo-kit/
+docs/demo-kit/*
+!docs/demo-kit/FEATURE_DESCRIPTION.md
 
 .DS_Store
 Thumbs.db

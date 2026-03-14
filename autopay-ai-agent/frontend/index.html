@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPay AI Agent Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero">
+            <p class="eyebrow">Autonomous Commerce Demo</p>
+            <h1>AutoPay AI Agent</h1>
+            <p class="subtitle">Intent -> Search -> Negotiate -> Fraud Check -> Pine Labs Payment</p>
+            <div class="tabs">
+                <button id="tab-demo" class="tab-btn active" type="button">Agent Demo</button>
+                <button id="tab-connections" class="tab-btn" type="button">Source Connections</button>
+            </div>
+        </section>
+
+        <section id="panel-demo" class="chat-panel">
+            <form id="intent-form" class="intent-form">
+                <label for="intent-input">User Intent</label>
+                <div class="intent-row">
+                    <input
+                        id="intent-input"
+                        type="text"
+                        placeholder="Buy me the best protein powder under INR 1500"
+                        value="Buy me the best protein powder under INR 1500"
+                        required
+                    />
+                    <button id="run-btn" type="submit">Run Agent</button>
+                </div>
+                <fieldset class="payment-mode">
+                    <legend>Payment Mode</legend>
+                    <label><input type="radio" name="payment-mode" value="auto" checked /> Auto</label>
+                    <label><input type="radio" name="payment-mode" value="confirm_then_pay" /> Confirm Then Pay</label>
+                    <label><input type="radio" name="payment-mode" value="manual_link" /> Manual Link</label>
+                </fieldset>
+            </form>
+            <div class="workspace-grid">
+                <aside class="history-column">
+                    <section class="dashboard-card sticky-card">
+                        <div class="history-head">
+                            <h3>Recent Runs</h3>
+                            <div class="inline-actions">
+                                <button id="refresh-history-btn" type="button" class="ghost-btn small-btn">Refresh</button>
+                                <button id="clear-history-btn" type="button" class="ghost-btn small-btn">Clear</button>
+                            </div>
+                        </div>
+                        <p id="history-meta" class="meta">Stored at: backend/data/chat_history.json</p>
+                        <div id="history-list" class="history-list"></div>
+                    </section>
+                </aside>
+
+                <section class="results-column">
+                    <div id="progress-overview" class="run-status"></div>
+                    <div id="run-status" class="run-status" aria-live="polite"></div>
+                    <div id="analysis-view" class="analysis-view hidden"></div>
+                </section>
+            </div>
+        </section>
+
+        <section id="panel-connections" class="chat-panel hidden">
+            <form id="connections-form" class="connections-form">
+                <h2>Connect Marketplace Sources</h2>
+                <p class="connections-help">
+                    Use API keys, not account passwords. SerpAPI powers cross-platform product discovery.
+                </p>
+
+                <label class="switch-row">
+                    <span>Enable Dynamic Search</span>
+                    <input id="dynamic-search-enabled" type="checkbox" checked />
+                </label>
+
+                <label for="serpapi-key-input">SerpAPI Key</label>
+                <div class="api-key-row">
+                    <input id="serpapi-key-input" type="password" placeholder="Paste SERPAPI_API_KEY" />
+                    <button id="toggle-key-visibility" type="button" class="ghost-btn">Show</button>
+                </div>
+
+                <fieldset class="source-list">
+                    <legend>Marketplaces</legend>
+                    <label><input type="checkbox" name="source" value="amazon" checked /> Amazon</label>
+                    <label><input type="checkbox" name="source" value="flipkart" checked /> Flipkart</label>
+                    <label><input type="checkbox" name="source" value="meesho" checked /> Meesho</label>
+                    <label><input type="checkbox" name="source" value="myntra" /> Myntra</label>
+                    <label><input type="checkbox" name="source" value="ajio" /> Ajio</label>
+                    <label><input type="checkbox" name="source" value="snapdeal" /> Snapdeal</label>
+                    <label><input type="checkbox" name="source" value="jiomart" /> JioMart</label>
+                </fieldset>
+
+                <div class="connections-actions">
+                    <button id="save-connections-btn" type="submit">Save Connections</button>
+                    <button id="test-connections-btn" type="button" class="ghost-btn">Test Connection</button>
+                    <button id="reload-connections-btn" type="button" class="ghost-btn">Reload Status</button>
+                </div>
+            </form>
+
+            <div id="connection-status" class="connection-status"></div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: autopay-ai-agent-backend
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: USE_MOCK_PINELABS
+        value: "true"
+      - key: USE_MOCK_BEDROCK
+        value: "false"
+      - key: ENABLE_DYNAMIC_SEARCH
+        value: "true"
+      - key: MARKETPLACE_SOURCES
+        value: "amazon,flipkart,meesho"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: PINELABS_CLIENT_ID
+        sync: false
+      - key: PINELABS_CLIENT_SECRET
+        sync: false
+      - key: PINELABS_BASE_URL
+        value: "https://pluraluat.v2.pinepg.in/api"
+      - key: SERPAPI_API_KEY
+        sync: false
+      - key: AWS_DEFAULT_REGION
+        value: "us-east-1"
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_SESSION_TOKEN
+        sync: false
+      - key: BEDROCK_MODEL_ID
+        value: "anthropic.claude-3-sonnet-20240229-v1:0"
+      - key: BEDROCK_FALLBACK_MODEL_ID
+        value: "amazon.titan-text-express-v1"
+
+  - type: static
+    name: autopay-ai-agent-frontend
+    plan: free
+    rootDir: frontend
+    buildCommand: ""
+    staticPublishPath: .
